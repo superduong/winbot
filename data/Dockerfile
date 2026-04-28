@@ -1,10 +1,10 @@
-FROM --platform=linux/amd64 node:13.12.0-alpine as build-step
+FROM --platform=linux/amd64 node:16.20.0-alpine AS build-step
 ENV DIRECTORY dashboard
 
 WORKDIR /app
 
 COPY $DIRECTORY/package*.json ./
-RUN npm clean-install
+RUN npm ci
 
 
 COPY ./$DIRECTORY/ ./
@@ -44,7 +44,8 @@ ENV PATH="$POETRY_HOME/bin:$PATH"
 COPY $DIRECTORY/poetry.lock $DIRECTORY/pyproject.toml /
 
 RUN poetry config virtualenvs.create false \
-  && poetry install --no-interaction --no-ansi --only main
+  && poetry install --no-interaction --no-ansi --only main --no-root \
+  && rm -rf /root/.cache/pypoetry /root/.cache/pip
 
 USER root
 

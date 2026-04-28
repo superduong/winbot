@@ -28,7 +28,8 @@ ENV PATH="$POETRY_HOME/bin:$PATH"
 COPY $DIRECTORY/poetry.lock $DIRECTORY/pyproject.toml /
 
 RUN poetry config virtualenvs.create false \
-  && poetry install --no-interaction --no-ansi --no-dev
+  && poetry install --no-interaction --no-ansi --no-dev --no-root \
+  && rm -rf /root/.cache/pypoetry /root/.cache/pip
 
 WORKDIR /usr/src/app
 

@@ -7,7 +7,7 @@ ENV DIRECTORY dashboard
 
 # install app dependencies
 COPY $DIRECTORY/package*.json ./
-RUN npm clean-install
+RUN npm ci
 
 # add app
 COPY ./$DIRECTORY ./
